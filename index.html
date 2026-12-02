@@ -2,344 +2,2431 @@
 <html lang="pt-BR">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Aplicativo Te Encontrei</title>
-  
+  <title>Te Encontrei</title>
+
   <style>
 
-    /* ===== DESATIVAR SELEÇÃO DE TEXTO ===== */
-    body{
-      -webkit-user-select:none;
-      user-select:none;
+    /* =====================================================
+       CONFIGURAÇÕES GERAIS
+    ===================================================== */
+
+    :root {
+      --primary: #d94f74;     /* rosa */
+      --secondary: #3b82c4;     /* azul */
+      --text: #1f2937;     /* texto principa */
+      --muted: #6b7280;     /* texto secundário */
+      --background: #ffffff; /* 1 Cor do fundo bloco */
     }
 
-    body{
-      margin:0;
-      min-height:100vh;
-      background-color:#f0f4f8;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--text);
     }
 
 
-/* ===== BARRA SUPERIOR ===== */
-.barra-topo{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
+  
+    /* =====================================================
+       PARTE 1 — HERO INÍCIO
+    ===================================================== */
 
-  text-align:left;
-  background-color:#F4A28C;   /* ===== COR BARRA SUPERIOR ===== */
-  padding:20px;
-  margin-bottom:0;
-  border-bottom:2px solid #e0e0e0;
-  box-sizing:border-box;
-}
-
-.barra-topo h1{
-  margin:0;
-  font-size:20px;
-  color:#ffffff;   /* ===== COR DO TÍTULO ===== */
-  text-align:left;
-}
-
-#logo-barra-topo{
-  width:40px;
-  height:40px;
-  object-fit:contain;
-}
-/* ===== BARRA SUPERIOR ===== */
-
-
-/* ===== LINHA BRANCA SEPARADORA ===== */
-.separador-barra{
-  margin:0 0 20px;
-  border:0;
-  border-top:3px solid #F4D1B1;   /* ===== COR DA LINHA ===== */
-}
-/* ===== LINHA BRANCA SEPARADORA ===== */
-
-
-/* ===== BOTÃO VOLTAR ===== */
-.botao-voltar{
-  position:fixed;
-  top:15px;
-  right:15px;
-
-  text-decoration:none;
-  color:#ffffff;  /* ===== COR VOLTAR ===== */
-  font-size:20px;
-}
-/* ===== BOTÃO VOLTAR ===== */
- 
-   
-    /* ===== CONTEÚDO ===== */
-    .conteudo-sobre{
-      width:90%;
-      max-width:650px;
-      margin:25px auto 50px;
-      box-sizing:border-box;
-      color:#3A2530;
-      font-family:Arial, sans-serif;
-      line-height:1.6;
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 8%;
+      overflow: hidden;
     }
 
-    .conteudo-sobre h2{
-      font-family:'Cormorant Garamond', serif;
-      font-size:18px; /* ===== Sobre o Te encontei ===== */
-      color:#F4A28C;   /* ===== cor todos os titulos frase salmon===== */
-      margin:25px 0 10px;   /* ===== Margem ===== 4*/
+    .hero-content {
+      width: 100%;
+      max-width: 1200px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 80px;
     }
 
-    .conteudo-sobre h3{
-      font-family:'Cormorant Garamond', serif;
-      font-size:15px;  /* ===== Onde uma historia começa ===== */
-      color:#F4A28C;
-      margin:22px 0 8px;   /* ===== Margem ===== 3*/
+    .hero-text {
+      max-width: 560px;
     }
 
-.conteudo-sobre h2 {
-  font-size: 15px; /* ===== Um aplicativo feito pra vc ===== */
-}
-
-    .conteudo-sobre p{
-      font-size:15px;  /* ===== fonte dodo TEXTO ===== */
-      margin:0 0 15px; /* ===== Margem ===== 2*/
+    .hero h1 {
+      font-size: clamp(3.5rem, 7vw, 6.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+      margin-bottom: 28px;
     }
 
-     .destaque{
-  font-family:'Cormorant Garamond', serif;
-  font-size:15px;    /* ===== Olha tudo que já vivemos? ===== */
-  text-align:center;
-  margin:20px 0; /* ===== Margem ===== 1*/
-  color:#F4A28C;
-  font-weight:bold;
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero-subtitle {
+      max-width: 480px;
+      font-size: clamp(1.2rem, 2vw, 1.5rem);
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+
+    .hero-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 28px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .hero-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(217, 79, 116, 0.25);
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .visual-circle {
+      width: min(420px, 75vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+
+      background:
+        radial-gradient(
+          circle at 35% 30%,
+          #ffffff 0%,
+          #eef6fc 45%,
+          #dcecf9 100%
+        );
+
+      position: relative;
+    }
+
+    .visual-card {
+      position: absolute;
+      width: 260px;
+      padding: 28px;
+
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(217, 79, 116, 0.12);
+      border-radius: 24px;
+
+      box-shadow: 0 25px 70px rgba(31, 41, 55, 0.12);
+
+      backdrop-filter: blur(10px);
+    }
+
+
+/* Cor de "Juntos, todos os dias." */
+.visual-card.top strong {
+  color: #3b82c4;     /* azul */
 }
 
-       /* Frase/slogan */
-.frase-surpreenda{
-  margin:0;
-  color:#F4A28C;
-  font-family:'Cormorant Garamond', serif;
-  font-size:14px;
-  font-weight:bold;
-  text-align:center;
+/* Cor de "Momentos que ficam." */
+.visual-card.bottom strong {
+  color: #d94f74;   /* rosa */
 }
 
-.slogan{
-  margin:0 0 15px;
-  font-family:'Cormorant Garamond', serif;
-  font-size:12px;
-  font-weight:bold;
-  text-align:center;
-  color:#F4A28C;
+    /* PC */
+.visual-card.top {
+      top: 80px;   /* Cadr direita sobe  */
+      right: -20px;  /* Cadr mover direita  */
+    }
+
+    .visual-card.bottom {
+      bottom: 80px;   /* Cadr esquerda desce */
+      left: -20px;   /* Cadr mover esquerda  */
+    }
+
+    .visual-card small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .visual-card strong {
+      display: block;
+      color: var(--secondary);
+      font-size: 1.35rem;
+    }
+
+
+    /* HERO RESPONSIVO */
+
+    @media (max-width: 800px) {
+
+      .hero {
+        padding: 50px 24px;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .hero-text {
+        text-align: left;   /* Alinhar Te Encontrei */
+        margin: 0 auto;
+      }
+
+    /* Centralizar botão conheça o Te Encontri */
+      .hero-button {
+  display: flex;
+  width: fit-content;
+  margin: 0 auto;
 }
-/* Frase/slogan */
 
-/* ===== CORAÇÃO PULSANTE — SOBRE ===== */
+      .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+      }
 
-.coracao-pulsante{
-  display:inline-block;
-  animation:pulsar-coracao 1.2s infinite;
+      .hero-visual {
+        min-height: 420px;
+      }
+
+     /* Cards */
+
+
+    .visual-card.top {
+        right: 10;
+        top: 40px; /* Card direito subir */
+      }
+
+      .visual-card.bottom {
+        left: 10;    /* Mover esqueda */
+         bottom: 40px; /* Card esqueda desser */
+      }
+    }
+
+    /* =====================================================
+       HERO 1 FIM
+    ===================================================== */
+
+
+
+
+    /* =====================================================
+       PARTE 2 — UM APLICATIVO FEITO PARA VOCÊ INÍCIO
+    ===================================================== */
+
+    .about-app {
+      padding: 140px 8%;
+      background: #fafcff;  /* 2 Cor do fundo bloco */
+      overflow: hidden;
+    }
+
+    .about-app-content {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: center;
+      gap: 100px;
+    }
+
+    .about-app-text {
+      max-width: 520px;
+    }
+
+    .section-number {
+      display: block;
+      margin-bottom: 24px;
+
+      color: var(--secondary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+    }
+
+    .about-app h2 {
+      margin-bottom: 32px;
+
+      font-size: clamp(2.8rem, 5vw, 5rem);
+      line-height: 1;
+      letter-spacing: -0.045em;
+    }
+
+    .about-app h2 span {
+      display: block;
+      color: var(--primary);
+    }
+
+    .about-app p {
+      margin-bottom: 20px;
+
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.8;
+    }
+
+
+    /* VISUAL DO APLICATIVO */
+
+    .about-app-visual {
+      position: relative;
+
+      min-height: 560px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-preview {
+      width: min(390px, 75vw);
+      min-height: 500px;
+
+      padding: 24px;
+
+      background: white;
+      border-radius: 34px;
+
+      box-shadow:
+        0 35px 90px rgba(31, 41, 55, 0.13);
+
+      transform: rotate(3deg);
+
+      position: relative;
+      z-index: 2;
+    }
+
+    .app-preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      color: #374151;
+      font-size: 0.9rem;
+      font-weight: 600;
+
+      padding-bottom: 20px;
+    }
+
+    .app-dot {
+      width: 9px;
+      height: 9px;
+
+      background: var(--primary);
+      border-radius: 50%;
+    }
+
+    .app-preview-body {
+      height: 420px;
+
+      padding: 42px 30px;
+
+      border-radius: 24px;
+
+      background:
+        linear-gradient(
+          145deg,
+          #eef6fc,
+          #ffffff
+        );
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .app-label {
+      margin-bottom: 18px;
+
+      color: var(--secondary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .app-preview h3 {
+      margin-bottom: 45px;
+
+      color: var(--text);
+      font-size: 2.8rem;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+
+    .app-date {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+
+      margin-bottom: 25px;
+    }
+
+    .app-date strong {
+      color: var(--primary);
+      font-size: 0.85rem;
+    }
+
+    .app-date span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .app-line {
+      width: 100%;
+      height: 1px;
+
+      background: #dceaf5;
+
+      margin-bottom: 20px;
+    }
+
+    .app-footer {
+      display: flex;
+      justify-content: space-between;
+
+      color: var(--secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+
+    /* ELEMENTOS FLUTUANTES */
+
+    .floating-word {
+      position: absolute;
+
+      padding: 13px 20px;
+
+      background: white;
+      border-radius: 999px;
+
+      color: var(--secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+
+      box-shadow:
+        0 15px 35px rgba(31, 41, 55, 0.09);
+
+      z-index: 3;
+    }
+
+    .word-one {
+      top: 90px;
+      right: 0;
+    }
+
+    .word-two {
+      bottom: 80px;
+      left: 0;
+
+      color: var(--primary);
+    }
+
+
+    /* RESPONSIVO */
+
+    @media (max-width: 850px) {
+
+      .about-app {
+        padding: 100px 24px;
+      }
+
+      .about-app-content {
+        grid-template-columns: 1fr;
+        gap: 60px;
+      }
+
+      .about-app-text {
+        max-width: 600px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .about-app-visual {
+        min-height: 500px;
+      }
+
+      .word-one {
+        right: 5%;
+      }
+
+      .word-two {
+        left: 5%;
+      }
+    }
+
+
+    /* =====================================================
+       UM APLICATIVO FEITO PARA VOCÊ FIM
+    ===================================================== */
+
+
+/* =====================================================
+   PARTE 3 — SEMPRE PERTO INÍCIO
+===================================================== */
+
+.sempre-perto {
+  padding: 140px 8%;
+  background: #ffffff;  /* 3 Cor do fundo bloco */
+  overflow: hidden;
 }
 
-@keyframes pulsar-coracao{
-  0%, 100%{
-    transform:scale(1);
+.sempre-perto-content {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 100px;
+}
+
+.sempre-perto-text {
+  max-width: 540px;
+}
+
+.sempre-perto-label {
+  display: block;
+  margin-bottom: 22px;
+
+  color: var(--secondary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.sempre-perto h2 {
+  margin-bottom: 28px;
+
+  color: var(--text);
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.sempre-perto h2 span {
+  color: var(--primary);
+}
+
+.sempre-perto-intro {
+  margin-bottom: 18px;
+
+  color: var(--text);
+  font-size: 1.2rem;
+  line-height: 1.7;
+}
+
+.sempre-perto-description {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+
+
+
+/* Mobile novo ajuste */
+@media (max-width: 850px) {
+
+  /* menos espaço nas laterais e no topo/baixo */
+  .sempre-perto {
+    padding: 80px 6%;
   }
 
-  50%{
-    transform:scale(1.2);
+  /* uma coluna só: texto em cima, círculo embaixo */
+  .sempre-perto-content {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  /* texto ocupa a largura toda */
+  .sempre-perto-text {
+    max-width: 100%;
+  }
+
+  .sempre-perto-visual {
+    min-height: 520px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+}
+
+
+/* VISUAL */
+
+.sempre-perto-visual {
+  min-height: 520px;
+
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+ /* Circulo */
+.sempre-perto-circle {
+  width: min(430px, 75vw);
+  aspect-ratio: 1;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle at center,
+      #ffffff 0%,
+      #eef6fc 55%,
+      #dcecf9 100%   /* Cor Circulo */
+    );
+
+  position: relative;
+}
+
+
+/* =====================================================
+   PINS VAI E VOLTA — INÍCIO pc
+   ===================================================== */
+
+.pins-sempre-perto {
+  height: 120px;
+  max-width: 380px;
+  margin: 0 auto 12px;
+  transform: translateY(150px) rotate(-15deg);  /* POSIÇÃO VERTICAL (translateY) + ROTAÇÃO (rotate) */
+}
+
+.pins-sempre-perto svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+
+/* =====================================================
+   MOBILE — CÍRCULO + PINS
+   ===================================================== */
+
+@media (max-width: 850px) {
+
+  .sempre-perto-circle {
+    width: min(430px, 90vw);
+  }
+
+  .pins-sempre-perto {
+    transform: translateY(80px) rotate(-10deg);/* POSIÇÃO VERTICAL (translateY) + ROTAÇÃO (rotate) */
+  }
+
+}
+
+
+/* PIN ROSA */
+.pins-pin {
+  fill: #d94f74;
+}
+
+/* PIN AZUL */
+.pins-pin-azul {
+  fill: #3b82c4;
+}
+
+/* LINHA PONTILHADA */
+.pins-linha {
+  stroke: #d94f74;
+  stroke-width: 2;
+  stroke-dasharray: 3 8;
+  stroke-linecap: round;
+  fill: none;
+  opacity: 0.55;
+}
+
+/* CORAÇÕES */
+.pins-coracao {
+  animation: pins-vai-e-volta 6s ease-in-out infinite alternate;
+}
+
+/* MOVIMENTO */
+@keyframes pins-vai-e-volta {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(220px);
   }
 }
 
-/* ===== FIM — CORAÇÃO PULSANTE ===== */
+/* =====================================================
+   PINS VAI E VOLTA — FIM
+   ===================================================== */
 
 
-/* ===== MARCA D'ÁGUA ===== */
-#marca-dagua{
-  position:fixed;
-  top:12%;  /* ===== acima ou abaixo ===== */
-  right:0%;  /* ===== distância da direita ===== */
-  transform:rotate(-15deg);
 
-  width:80px;   /* ===== Tamanho===== */
-  opacity:0.3;  /* ===== Opacidade + ou menos===== */
 
-  pointer-events:none;
-  z-index:0;
+
+/* =====================================================
+   PARTE 4 — SEMPRE PERTO | CONTINUAÇÃO — INÍCIO
+===================================================== */
+
+.sempre-perto-continuacao {
+  padding: 100px 8% 140px;
+  background: #fafcff;  /* 4 Cor do fundo bloco */
 }
-/* ===== MARCA D'ÁGUA ===== */
+
+.sempre-perto-continuacao-content {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.sempre-perto-continuacao-intro {
+  max-width: 720px;
+  margin: 0 auto 80px;
+
+  text-align: center;
+}
+
+.sempre-perto-continuacao-intro p {
+  color: var(--muted);
+  font-size: 1.15rem;
+  line-height: 1.9;
+}
+
+.sempre-perto-continuacao-intro strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+
+/* BLOCO DE CUIDADO */
+
+.sempre-perto-care {
+  max-width: 720px;
+  margin: 0 auto 90px;
+
+  text-align: center;
+}
+
+.sempre-perto-care h3 {
+  margin-bottom: 28px;
+
+  color: var(--primary);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.sempre-perto-care p {
+  margin-bottom: 12px;
+
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.sempre-perto-care .highlight {
+  color: var(--text);
+  font-weight: 600;
+}
+
+
+/* BLOCO DA PERGUNTA */
+
+.sempre-perto-question {
+  position: relative;
+
+  max-width: 780px;
+  margin: 0 auto;
+
+  padding: 55px 50px;
+
+  background: #fafcff;
+  border-radius: 32px;
+
+  text-align: center;
+
+  box-shadow:
+    0 25px 70px rgba(31, 41, 55, 0.07);
+}
+
+.sempre-perto-question::before {
+  content: "“";
+
+  position: absolute;
+  top: 10px;
+  left: 35px;
+
+  color: rgba(217, 79, 116, 0.12);
+  font-size: 7rem;
+  line-height: 1;
+}
+
+.sempre-perto-question p {
+  margin-bottom: 18px;
+
+  color: var(--muted);
+  font-size: 1.08rem;
+  line-height: 1.8;
+}
+
+.sempre-perto-question .question {
+  margin-bottom: 30px;
+
+  color: var(--primary);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.sempre-perto-final {
+  margin-top: 70px;
+
+  text-align: center;
+}
+
+.sempre-perto-final h3 {
+  margin-bottom: 12px;
+
+  color: var(--primary);
+  font-size: 1.8rem;
+}
+
+.sempre-perto-final p {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+
+/* RESPONSIVO */
+
+@media (max-width: 700px) {
+
+  .sempre-perto-continuacao {
+    padding: 80px 24px 100px;
+  }
+
+  .sempre-perto-question {
+    padding: 45px 28px;
+  }
+
+  .sempre-perto-question::before {
+    left: 15px;
+  }
+
+}
+
+
+/* =====================================================
+   PARTE 4 — SEMPRE PERTO | CONTINUAÇÃO — FIM
+===================================================== */
+
+/* =====================================================
+   PARTE 5 — O TEMPO TAMBÉM CONTA UMA HISTÓRIA — INÍCIO
+===================================================== */
+
+.tempo-historia {
+  padding: 140px 8%;
+  background: #fffffff;  /* 5 Cor do fundo bloco */
+  overflow: hidden;
+}
+
+.tempo-historia-content {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 100px;
+}
+
+.tempo-historia-text {
+  max-width: 560px;
+}
+
+.tempo-historia-label {
+  display: block;
+  margin-bottom: 22px;
+  color: var(--secondary);
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.tempo-historia h2 {
+  margin-bottom: 28px;
+  color: var(--text);
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+
+.tempo-historia h2 span {
+  color: var(--primary);
+}
+
+.tempo-historia-description {
+  max-width: 500px;
+  color: var(--muted);
+  font-size: 1.15rem;
+  line-height: 1.8;
+}
+
+/* CONTADOR VISUAL */
+
+.tempo-historia-visual {
+  min-height: 500px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tempo-circle {
+  width: min(430px, 75vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at center,
+      #ffffff 0%,
+      #fff3f6 48%,
+      #f9dce5 100%
+    );
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tempo-counter {
+  width: 82%;
+  padding: 38px 30px;
+  background: rgba(255, 255, 255, .9);
+  border: 1px solid rgba(217, 79, 116, .1);
+  border-radius: 28px;
+  box-shadow: 0 25px 60px rgba(31, 41, 55, .1);
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+.tempo-counter-label {
+  display: block;
+  margin-bottom: 20px;
+  color: var(--muted);
+  font-size: .85rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.tempo-counter h3 {
+  margin-bottom: 24px;
+  color: var(--primary);
+  font-size: 1.0rem;  /* Cada instante conta. */
+  color: #3b82c4;
+}
+
+.tempo-values {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.tempo-value strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--text);
+  font-size: 1.10rem;   /* Numeros data ... */
+}
+
+.tempo-value span {
+  color: var(--muted);
+  font-size: .72rem;   /* Os nomes ano, mes, .. ... */
+}
+
+.tempo-heart {
+  position: absolute;
+  top: 35px;
+  right: 45px;
+  color: var(--primary);
+  font-size: 1.8rem;
+  animation: tempoHeart 3s ease-in-out infinite;
+}
+
+@keyframes tempoHeart {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+@media (max-width: 850px) {
+
+  .tempo-historia {
+    padding: 100px 24px;
+  }
+
+  .tempo-historia-content {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  .tempo-historia-text {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .tempo-historia-description {
+    margin: 0 auto;
+  }
+
+  .tempo-historia-visual {
+    min-height: 450px;
+  }
+
+}
+
+@media (max-width: 500px) {
+
+  .tempo-values {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 18px;
+  }
+
+  .tempo-counter {
+    padding: 30px 20px;
+  }
+
+}
+
+/* =====================================================
+   PARTE 5 — O TEMPO TAMBÉM CONTA UMA HISTÓRIA — FIM
+===================================================== */
+
+/* =====================================================
+   PARTE 6 — PEQUENOS DETALHES QUE FAZEM DIFERENÇA — INÍCIO
+===================================================== */
+
+.pequenos-detalhes {
+  padding: 140px 8%;
+  background: #fafaff;  /* 5 Cor do fundo bloco */
+  overflow: hidden;
+}
+
+.pequenos-detalhes-content {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.pequenos-detalhes-header {
+  max-width: 700px;
+  margin-bottom: 80px;
+}
+
+.pequenos-detalhes-label {
+  display: block;
+  margin-bottom: 22px;
+  color: var(--secondary);
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.pequenos-detalhes h2 {
+  margin-bottom: 24px;
+  color: var(--text);
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+
+.pequenos-detalhes h2 span {
+  color: var(--primary);
+}
+
+.pequenos-detalhes-header p {
+  color: var(--muted);
+  font-size: 1.15rem;
+  line-height: 1.8;
+}
+
+/* CARDS */
+
+.detalhes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.detalhe-card {
+  min-height: 280px;
+  padding: 38px 32px;
+  border-radius: 28px;
+  background: #fafcff;
+  border: 1px solid rgba(59, 130, 196, .08);
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease;
+}
+
+.detalhe-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 60px rgba(31, 41, 55, .08);
+}
+
+.detalhe-icon {
+  width: 54px;
+  height: 54px;
+  margin-bottom: 30px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(217, 79, 116, .1);
+  color: var(--primary);
+  font-size: 1.5rem;
+}
+
+.detalhe-card:nth-child(2) .detalhe-icon {
+  background: rgba(59, 130, 196, .1);
+  color: var(--secondary);
+}
+
+.detalhe-card:nth-child(3) .detalhe-icon {
+  background: rgba(217, 79, 116, .1);
+  color: var(--primary);
+}
+
+.detalhe-card h3 {
+  margin-bottom: 14px;
+  color: var(--text);
+  font-size: 1.35rem;
+}
+
+.detalhe-card p {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+
+  .pequenos-detalhes {
+    padding: 100px 24px;
+  }
+
+  .detalhes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detalhe-card {
+    min-height: auto;
+  }
+
+}
+
+/* =====================================================
+   PARTE 6 — PEQUENOS DETALHES QUE FAZEM DIFERENÇA — FIM
+===================================================== */
+
+/* =====================================================
+   PARTE 7 — FEITO PARA ACOMPANHAR A VIDA REAL — INÍCIO
+   ===================================================== */
+
+.vida-real {
+  padding: 140px 8%;
+  background: #ffffff;  /* 7 Cor do fundo bloco */
+  overflow: hidden;
+}
+
+.vida-real-content {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 100px;
+}
+
+.vida-real-visual {
+  position: relative;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vida-real-circle {
+  width: min(430px, 75vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    #ffffff 0%,
+    #eef6fc 50%,
+    #dcecf9 100%
+  );
+  position: relative;
+}
+
+.vida-real-card {
+  position: absolute;
+  width: 270px;
+  padding: 28px;
+  background: rgba(255, 255, 255, .94);
+  border-radius: 24px;
+  box-shadow: 0 25px 65px rgba(31, 41, 55, .1);
+  border: 1px solid rgba(59, 130, 196, .1);
+}
+
+.vida-real-card.top {
+  top: 70px;
+  right: -55px;
+}
+
+.vida-real-card.bottom {
+  bottom: 70px;
+  left: -55px;
+}
+
+.vida-real-card small {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: .8rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.vida-real-card strong {
+  display: block;
+  color: var(--secondary);
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.vida-real-card.bottom strong {
+  color: var(--primary);
+}
+
+.vida-real-text {
+  max-width: 560px;
+}
+
+.vida-real-label {
+  display: block;
+  margin-bottom: 22px;
+  color: var(--secondary);
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.vida-real h2 {
+  margin-bottom: 28px;
+  color: var(--text);
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+
+.vida-real h2 span {
+  color: var(--primary);
+}
+
+.vida-real-text > p {
+  margin-bottom: 35px;
+  color: var(--muted);
+  font-size: 1.15rem;
+  line-height: 1.8;
+}
+
+.vida-real-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.vida-real-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.vida-real-item-icon {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(217, 79, 116, .1);
+  color: var(--primary);
+  font-size: .9rem;
+}
+
+.vida-real-item p {
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 850px) {
+
+  .vida-real {
+    padding: 100px 24px;
+  }
+
+  .vida-real-content {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  .vida-real-text {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .vida-real-list {
+    text-align: left;
+  }
+
+  .vida-real-visual {
+    min-height: 450px;
+  }
+}
+
+
+
+/* PC */
+.vida-real-card.top {
+  top: 30px;   /* Direita subir */
+  right: -80px;
+}
+
+.vida-real-card.bottom {
+  bottom: 40px;     /* Esquero descer */
+  left: -80px;
+}
+
+/* MOBILE */
+@media (max-width: 500px) {
+
+  .vida-real-visual {
+    min-height: 520px;
+  }
+
+  .vida-real-circle {
+    width: min(340px, 80vw);
+    transform: translateY(-30px);   /* Subir/descer circulo */
+  }
+
+  .vida-real-card {
+    width: 220px;
+    padding: 22px;
+  }
+
+  /* Mobile */
+  .vida-real-card.top {
+    top: -60px;  /* Cadr Direita subir */
+    right: -35px;
+  }
+
+  .vida-real-card.bottom {
+    bottom: -60px; /* Cadr Esquero descer */
+    left: -35px;
+  }
+
+}
+
+
+
+/* =====================================================
+   PARTE 7 — FEITO PARA ACOMPANHAR A VIDA REAL — FIM
+   ===================================================== */
+
+/* =====================================================
+   PARTE 8 — MAIS DO QUE UM APLICATIVO — INÍCIO
+===================================================== */
+
+.mais-que-app {
+  padding: 140px 8%;
+  background: #fafaff;   /* 8 Cor do fundo bloco */
+  overflow: hidden;
+}
+
+.mais-que-app-content {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.mais-que-app-label {
+  display: block;
+  margin-bottom: 22px;
+  color: var(--secondary);
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.mais-que-app h2 {
+  max-width: 850px;
+  margin: 0 auto 30px;
+  color: var(--text);
+  font-size: clamp(3rem, 6vw, 5.8rem);
+  line-height: .98;
+  letter-spacing: -.05em;
+}
+
+.mais-que-app h2 span {
+  color: var(--primary);
+}
+
+.mais-que-app-description {
+  max-width: 700px;
+  margin: 0 auto 70px;
+  color: var(--muted);
+  font-size: 1.2rem;
+  line-height: 1.8;
+}
+
+/* DESTAQUES */
+
+.mais-que-app-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.mais-que-highlight {
+  padding: 38px 30px;
+  border-radius: 28px;
+  background: #fafcff;
+  border: 1px solid rgba(59, 130, 196, .08);
+}
+
+.mais-que-highlight strong {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--primary);
+  font-size: 1.25rem;
+}
+
+.mais-que-highlight p {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.mais-que-app-final {
+  max-width: 650px;
+  margin: 70px auto 0;
+  color: var(--text);
+  font-size: 1.35rem;
+  line-height: 1.7;
+  font-weight: 500;
+}
+
+@media (max-width: 850px) {
+
+  .mais-que-app {
+    padding: 100px 24px;
+  }
+
+  .mais-que-app-highlights {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* =====================================================
+   PARTE 8 — MAIS DO QUE UM APLICATIVO — FIM
+===================================================== */
+
+/* =====================================================
+   PARTE 9 — ENCERRAMENTO — INÍCIO
+   ===================================================== */
+
+.encerramento {
+  min-height: 80vh;
+  padding: 120px 8%;
+  background: linear-gradient(135deg, #fff5f7 0%, #ffffff 50%, #eef6fc 100%);   /* 9 Cor do fundo bloco */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.encerramento-content {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.encerramento-brand {
+  display: block;
+  margin-bottom: 28px;
+  color: var(--primary);
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.encerramento h2 {
+  margin-bottom: 28px;
+  color: var(--text);
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  line-height: .9;
+  letter-spacing: -.06em;
+}
+
+.encerramento h2 span {
+  color: var(--primary);
+}
+
+.encerramento-subtitle {
+  max-width: 650px;
+  margin: 0 auto 30px;
+  color: var(--muted);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  line-height: 1.7;
+}
+
+.encerramento-icon {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.encerramento-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+
+/* Botão final */
+.encerramento-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 25px;
+  padding: 16px 32px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  box-shadow: 0 15px 35px rgba(217, 79, 116, .2);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+
+.encerramento-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 45px rgba(217, 79, 116, .28);
+}
+/* Botão final */
+
+
+
+.encerramento-slogan {
+  max-width: 650px;
+  margin: 45px auto 0;
+  color: var(--text);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.encerramento-slogan strong {
+  color: var(--primary);
+}
+
+/* Coração pulsante */
+.heart-pulse {
+  display: inline-block;
+  animation: heartPulse 1.4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes heartPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.22);
+  }
+}
+
+@media (max-width: 700px) {
+  .encerramento {
+    min-height: 75vh;
+    padding: 100px 24px;
+  }
+
+  .encerramento-icon {
+    width: 85px;
+    height: 85px;
+    margin-bottom: 30px;
+  }
+}
+/* =====================================================
+   PARTE 9 — ENCERRAMENTO — FIM
+   ===================================================== */
+
+
+
+/* =====================================================
+   PARTE 10 — Rodapé - inicio
+   ===================================================== */
+   /* BARRA DO RODAPÉ — INÍCIO */
+.rodape-barra {
+  width: 100%;
+  min-height: 80px; /* Largura dabarra */
+  background-color: #d94f74;
+}
+
+/* Texto */
+.rodape-barra {
+  width: 100%;
+  background-color: #3b82c4;
+  color: #ffffff;
+  font-size: 14px;
+  font-family: inherit;
+  text-align: center;
+  padding: 12px 16px;
+  box-sizing: border-box;
+
+  margin-top: 0;
+}
+/* =====================================================
+   PARTE 10 — Rodapé - fim
+   ===================================================== */
 
 
 
   </style>
-
 </head>
+
 
 <body>
 
 
-<!-- ===== BARRA SUPERIOR ===== -->
-<div class="barra-topo">
-  <h1>Aplicatico Te Encontrei</h1>
-</div>
 
 
-<!-- ===== SEPARADOR ===== -->
-<hr class="separador-barra">
-<!-- ===== SEPARADOR ===== -->
+  <!-- =====================================================
+       1- HERO INÍCIO
+  ===================================================== -->
 
-<!-- ===== MARCA D'ÁGUA ===== -->
-<img src="data:image/png;base64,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" id="marca-dagua" alt="Logo">
-<!-- ===== MARCA D'ÁGUA ===== -->
+  <main>
 
-  <!-- ===== CONTEÚDO DA PÁGINA ===== -->
+    <section class="hero">
 
-  <div class="conteudo-sobre">
+      <div class="hero-content">
 
-    <h2>Sobre o Te Encontrei <span class="coracao-pulsante">❤️</span></h2>
+        <div class="hero-text">
 
-    <h3>Onde uma história de amor ganha um lugar só dela</h3>
+          <h1>
+          Te<br>
+          <span>Encontrei</span>
+          </h1>
 
-    <p>
-      <strong>Te Encontrei</strong> nasceu de uma ideia simples, mas especial:
-      criar um espaço para guardar, acompanhar e celebrar uma história que
-      merece ser lembrada todos os dias.
-    </p>
+          <p class="hero-subtitle">
+            Onde uma história de amor ganha um lugar só dela.
+          </p>
 
-    <p>
-      Não é apenas sobre registrar uma data. É sobre lembrar quando tudo
-      começou, quem faz parte dessa história, quanto tempo já passou e tudo
-      aquilo que torna esse relacionamento único.
-    </p>
+          <a href="#sobre" class="hero-button">
+            Conheça o Te Encontrei
+          </a>
 
-
-    <h2>💕 Um aplicativo feito para vocês</h2>
-
-  <p>
-      No Te Encontrei, cada detalhe pode ser personalizado para representar
-      o casal.<br>
-
-      Você pode registrar o perfil, escolher uma imagem, escrever uma frase
-      especial, definir a data importante e acompanhar a passagem do tempo.<br>
-
-      O aplicativo também acompanha o momento vivido pelo casal:
-      <strong>Namorados → Noivos → Casados</strong>.<br>
-    </p>
-
-    <p>
-      E essa escolha participa da experiência visual do aplicativo, tornando
-      cada fase mais presente e significativa.
-    </p>
+        </div>
 
 
-    <h2>⏳ O tempo também conta uma história</h2>
+        <div class="hero-visual">
 
-   <p>
-      Uma data importante pode parecer apenas um número.
-      Mas quando o aplicativo mostra os dias, meses e anos que passaram desde
-      aquele momento, a data ganha outro significado.<br>
-    </p>
+          <div class="visual-circle"></div>
 
-    <p>
-      É uma maneira simples de olhar para trás e perceber:
-    </p>
+          <div class="visual-card top">
+            <small>Uma história que continua</small>
+            <strong>Juntos, todos os dias.</strong>
+          </div>
 
-    <div class="destaque">
-      “Olha tudo o que já vivemos juntos.”
+          <div class="visual-card bottom">
+            <small>O tempo também conta</small>
+            <strong>Momentos que ficam.</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =====================================================
+       HERO FIM
+  ===================================================== -->
+
+
+
+  <!-- =====================================================
+       2- UM APLICATIVO FEITO PARA VOCÊ INÍCIO
+  ===================================================== -->
+
+  <section class="about-app" id="sobre">
+
+    <div class="about-app-content">
+
+
+      <div class="about-app-text">
+
+        <span class="section-number">
+          01
+        </span>
+
+        <h2>
+          Um aplicativo
+          <span>feito para você.</span>
+        </h2>
+
+        <p>
+          Te Encontrei nasceu de uma ideia simples, mas especial:
+          criar um espaço para guardar, acompanhar e celebrar
+          uma história que merece ser lembrada todos os dias.
+        </p>
+
+        <p>
+          Mais do que registrar uma data, é transformar cada
+          momento da relação em parte de uma história que é só de vocês.
+        </p>
+
+      </div>
+
+
+      <div class="about-app-visual">
+
+        <div class="app-preview">
+
+          <div class="app-preview-header">
+            <span>Te Encontrei</span>
+            <span class="app-dot"></span>
+          </div>
+
+          <div class="app-preview-body">
+
+            <span class="app-label">
+              Nossa história
+            </span>
+
+            <h3>
+              Cada momento<br>
+              conta.
+            </h3>
+
+            <div class="app-date">
+              <strong>Desde</strong>
+              <span>O dia em que tudo começou</span>
+            </div>
+
+            <div class="app-line"></div>
+
+            <div class="app-footer">
+              <span>Namorados</span>
+              <span>♡</span>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="floating-word word-one">
+          Nossa história
+        </div>
+
+        <div class="floating-word word-two">
+          Só nossa
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       UM APLICATIVO FEITO PARA VOCÊ FIM
+  ===================================================== -->
+
+
+<!-- =====================================================
+     3- SEMPRE PERTO — INÍCIO
+     ===================================================== -->
+
+<section class="sempre-perto" id="sempre-perto">
+
+  <div class="sempre-perto-content">
+
+    <div class="sempre-perto-text">
+
+      <span class="sempre-perto-label">
+        Sempre Perto
+      </span>
+
+      <h2>
+        Um cantinho especial,
+        <span>reservado somente para vocês dois.</span>
+      </h2>
+
+      <p class="sempre-perto-intro">
+        Um lugar particular, onde a proximidade está sempre presente.
+      </p>
+
+      <p class="sempre-perto-description">
+        Um espaço para transformar um instante qualquer em uma pequena
+        lembrança que pertence somente a vocês.
+      </p>
+
+    </div>
+
+    <div class="sempre-perto-visual">
+
+      <div class="sempre-perto-circle">
+
+        <!-- PIN VAI E VOLTA -->
+        <div class="pins-sempre-perto" aria-hidden="true">
+
+          <svg viewBox="0 0 380 120">
+
+            <path class="pins-linha" d="M40 70 H340"/>
+
+            <path
+              class="pins-pin"
+              d="M40 70c-10-14-18-22-18-34a18 18 0 0 1 36 0c0 12-8 20-18 34z"
+            />
+
+            <circle cx="40" cy="36" r="6" fill="#fff3f5"/>
+
+            <path
+              class="pins-pin pins-pin-azul"
+              d="M340 70c-10-14-18-22-18-34a18 18 0 0 1 36 0c0 12-8 20-18 34z"
+            />
+
+            <circle cx="340" cy="36" r="6" fill="#eef6fc"/>
+
+            <g class="pins-coracao">
+
+              <g transform="translate(70 70)">
+
+                <path
+                  transform="translate(18 -6) scale(0.85)"
+                  fill="#3b82c4"
+                  d="M12 21.3l-1.5-1.3C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.5 11.5L12 21.3z"
+                />
+
+                <path
+                  transform="scale(1.2)"
+                  fill="#d94f74"
+                  d="M12 21.3l-1.5-1.3C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.5 11.5L12 21.3z"
+                />
+
+              </g>
+
+            </g>
+
+          </svg>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =====================================================
+     3- SEMPRE PERTO — FIM
+     ===================================================== -->
+
+
+<!-- =====================================================
+     PARTE 4 — SEMPRE PERTO | CONTINUAÇÃO — INÍCIO
+===================================================== -->
+
+<section class="sempre-perto-continuacao">
+
+  <div class="sempre-perto-continuacao-content">
+
+
+    <div class="sempre-perto-continuacao-intro">
+
+      <p>
+        Sempre Perto é um cantinho especial, reservado ao bem-estar mútuo.
+        Um espaço criado para aquele pequeno gesto que diz muito,
+        mesmo sem precisar dizer quase nada.
+        Nasceu para levar cuidado e carinho ao dia a dia do casal.
+      </p>
+
     </div>
 
 
-    <h2>💍 Pequenos detalhes que fazem diferença</h2>
+    <div class="sempre-perto-care">
 
-    <p>
-      O Te Encontrei foi pensado para que a experiência não seja apenas
-      funcional.<br>
+      <h3>
+        Tem dias em que tudo o que queremos
+        é saber que a pessoa que amamos está bem.
+      </h3>
 
-      As alianças, os efeitos visuais, as frases, as imagens e as informações
-      do relacionamento trabalham juntos para criar uma experiência mais
-      pessoal.<br>
+      <p>
+        Não é curiosidade.
+      </p>
 
-      Cada elemento tem um propósito:
-      <strong>fazer o aplicativo parecer de vocês.</strong>
-    </p>
+      <p>
+        Não é controle.
+      </p>
 
+      <p class="highlight">
+        É cuidado.
+      </p>
 
-    <h2>📱 Feito para acompanhar a vida real</h2>
-    <p>
-      O aplicativo foi pensado para ser simples de usar e fácil de
-      personalizar.<br>
+      <p>
+        É aquela vontade de estar perto, mesmo quando a distância não permite.
+        Porque saber que alguém importante para nós está bem traz uma tranquilidade
+        que poucas coisas conseguem trazer.
+      </p>
 
-      As principais funções ficam organizadas em uma área de configurações,
-      onde cada parte da experiência pode ser ajustada conforme a história
-      do casal.<br>
-
-      Assim, o Te Encontrei pode acompanhar diferentes momentos da vida e
-      continuar fazendo sentido à medida que a história evolui.
-     </p>
-
-
-    <h2>🌹 Um espaço reservado ao casal</h2>
-    <p>
-    A aba "Estou Aqui” é um cantinho especial, reservado ao cuidado mútuo do casal.<br>
-
-    Um espaço criado para aquele pequeno gesto que diz muito, mesmo sem precisar dizer quase nada.<br>
-
-    Talvez você descubra que cuidar de quem você ama pode ser ainda mais especial do que parece.
-    </p>
- 
+    </div>
 
 
-    <h2>❤️ Mais do que um aplicativo</h2>
+    <div class="sempre-perto-question">
 
-     <p>
-      O amor começa com um encontro.<br>
+      <p>
+        Existe uma pergunta que todo casal já fez:
+      </p>
 
-      Depois vêm as conversas, os momentos, os planos, as conquistas e todas
-      aquelas pequenas coisas que passam a fazer parte da vida.<br>
+      <p class="question">
+        “Onde você está?”
+      </p>
 
-      O Te Encontrei existe para acompanhar essa caminhada.<br>
+      <p>
+        Às vezes é saudade.
+        Às vezes é preocupação.
+        Às vezes é só o coração pedindo notícia.
+      </p>
 
-      Porque encontrar alguém especial é apenas o começo.<br>
+      <p>
+        Estar perto nem sempre significa estar no mesmo lugar.
+        Às vezes, significa simplesmente saber que existe alguém pensando em você.
+      </p>
 
-      O mais bonito é tudo aquilo que vocês constroem depois de se encontrar.
-    </p>
-
-
-    <h2>✨ Te Encontrei</h2>
-
-    <p>
-      O amor começa com um encontro.
-    </p>
-
-    <p>
-      Depois vêm as conversas, os momentos, os planos, as conquistas e todas
-      aquelas pequenas coisas que passam a fazer parte da vida.<br>
-
-      O Te Encontrei existe para acompanhar essa caminhada.<br>
-
-      Porque encontrar alguém especial é apenas o começo.<br>
-
-      O mais bonito é tudo aquilo que vocês constroem depois de se encontrar.
-    </p>
+    </div>
 
 
-<div class="frase-surpreenda">
-  Surpreenda a pessoa que você ama!
-</div>
+    <div class="sempre-perto-final">
 
-<div class="slogan">
-  “Te Encontrei é +Q um buquê de flores todos os dias”
-</div>
+      <h3>
+        💕 Sempre Perto
+      </h3>
+
+      <p>
+        Meu jeito de dizer que estou com você.
+      </p>
+
+      <p>
+        Mesmo quando estamos longe.
+      </p>
+
+    </div>
+
 
   </div>
-  
+
+</section>
+
+
+<!-- =====================================================
+     PARTE 4 — SEMPRE PERTO | CONTINUAÇÃO — FIM
+===================================================== -->
+
+<!-- =====================================================
+     PARTE 5 — O TEMPO TAMBÉM CONTA UMA HISTÓRIA — INÍCIO
+===================================================== -->
+
+<section class="tempo-historia" id="tempo">
+
+  <div class="tempo-historia-content">
+
+    <div class="tempo-historia-text">
+
+      <span class="tempo-historia-label">
+        Nossa história
+      </span>
+
+      <h2>
+        O tempo também
+        <span>conta uma história.</span>
+      </h2>
+
+      <p class="tempo-historia-description">
+        Olha tudo o que já vivemos juntos.
+        Cada dia, cada hora, cada minuto faz parte
+        de uma história que continua sendo escrita.
+      </p>
+
+    </div>
+
+    <div class="tempo-historia-visual">
+
+      <div class="tempo-circle">
+
+        <div class="tempo-counter">
+
+          <span class="tempo-counter-label">
+            Juntos há
+          </span>
+
+          <h3>
+            Cada instante conta.
+          </h3>
+
+          <div class="tempo-values">
+
+            <div class="tempo-value">
+              <strong>2</strong>
+              <span>Anos</span>
+            </div>
+
+            <div class="tempo-value">
+              <strong>4</strong>
+              <span>Meses</span>
+            </div>
+
+            <div class="tempo-value">
+              <strong>18</strong>
+              <span>Dias</span>
+            </div>
+
+            <div class="tempo-value">
+              <strong>12</strong>
+              <span>Horas</span>
+            </div>
+
+            <div class="tempo-value">
+              <strong>35</strong>
+              <span>Minutos</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <span class="tempo-heart">
+          ♥
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =====================================================
+     PARTE 5 — O TEMPO TAMBÉM CONTA UMA HISTÓRIA — FIM
+===================================================== -->
+
+
+<!-- =====================================================
+     PARTE 6 — PEQUENOS DETALHES QUE FAZEM DIFERENÇA — INÍCIO
+===================================================== -->
+
+<section class="pequenos-detalhes">
+
+  <div class="pequenos-detalhes-content">
+
+    <div class="pequenos-detalhes-header">
+
+      <span class="pequenos-detalhes-label">
+        Porque cada detalhe importa
+      </span>
+
+      <h2>
+        Pequenos detalhes
+        <span>que fazem diferença.</span>
+      </h2>
+
+      <p>
+        Porque uma história de amor também é feita de pequenos gestos,
+        lembranças e momentos que merecem um lugar especial.
+      </p>
+
+    </div>
+
+    <div class="detalhes-grid">
+
+      <div class="detalhe-card">
+
+        <div class="detalhe-icon">
+          ♥
+        </div>
+
+        <h3>
+          Gestos que ficam
+        </h3>
+
+        <p>
+          Um pequeno gesto pode transformar um dia comum
+          em uma lembrança especial.
+        </p>
+
+      </div>
+
+      <div class="detalhe-card">
+
+        <div class="detalhe-icon">
+          ✦
+        </div>
+
+        <h3>
+          Momentos só de vocês
+        </h3>
+
+        <p>
+          Cada casal tem seus próprios momentos,
+          suas próprias histórias e seu próprio jeito de amar.
+        </p>
+
+      </div>
+
+      <div class="detalhe-card">
+
+        <div class="detalhe-icon">
+          ♡
+        </div>
+
+        <h3>
+          Uma história para guardar
+        </h3>
+
+        <p>
+          Porque aquilo que é importante para vocês
+          merece ser lembrado todos os dias.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =====================================================
+     PARTE 6 — PEQUENOS DETALHES QUE FAZEM DIFERENÇA — FIM
+===================================================== -->
+
+<!-- =====================================================
+     PARTE 7 — FEITO PARA ACOMPANHAR A VIDA REAL — INÍCIO
+===================================================== -->
+
+<section class="vida-real">
+
+  <div class="vida-real-content">
+
+    <div class="vida-real-visual">
+
+      <div class="vida-real-circle">
+
+        <div class="vida-real-card top">
+
+          <small>
+            Todos os dias
+          </small>
+
+          <strong>
+            Porque a história continua.
+          </strong>
+
+        </div>
+
+        <div class="vida-real-card bottom">
+
+          <small>
+            Juntos
+          </small>
+
+          <strong>
+            Nos momentos que realmente importam.
+          </strong>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="vida-real-text">
+
+      <span class="vida-real-label">
+        Do jeito que a vida acontece
+      </span>
+
+      <h2>
+        Feito para
+        <span>acompanhar a vida real.</span>
+      </h2>
+
+      <p>
+        Porque uma história de amor não acontece somente
+        em datas especiais. Ela acontece todos os dias,
+        nos momentos simples e nos pequenos detalhes.
+      </p>
+
+      <div class="vida-real-list">
+
+        <div class="vida-real-item">
+
+          <div class="vida-real-item-icon">
+            ♥
+          </div>
+
+          <p>
+            Para celebrar os momentos que fazem parte da história de vocês.
+          </p>
+
+        </div>
+
+        <div class="vida-real-item">
+
+          <div class="vida-real-item-icon">
+            ♥
+          </div>
+
+          <p>
+            Para lembrar que cada dia juntos também merece ser vivido.
+          </p>
+
+        </div>
+
+        <div class="vida-real-item">
+
+          <div class="vida-real-item-icon">
+            ♥
+          </div>
+
+          <p>
+            Para acompanhar uma história que continua sendo escrita.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =====================================================
+     PARTE 7 — FEITO PARA ACOMPANHAR A VIDA REAL — FIM
+===================================================== -->
+<!-- =====================================================
+     PARTE 8 — MAIS DO QUE UM APLICATIVO — INÍCIO
+===================================================== -->
+
+<section class="mais-que-app">
+
+  <div class="mais-que-app-content">
+
+    <span class="mais-que-app-label">
+      Te Encontrei
+    </span>
+
+    <h2>
+      Mais do que
+      <span>um aplicativo.</span>
+    </h2>
+
+    <p class="mais-que-app-description">
+      É um espaço criado para valorizar aquilo que existe
+      entre duas pessoas e transformar pequenos momentos
+      em lembranças que fazem parte da história de vocês.
+    </p>
+
+    <div class="mais-que-app-highlights">
+
+      <div class="mais-que-highlight">
+
+        <strong>
+          Uma história
+        </strong>
+
+        <p>
+          Porque cada casal tem uma história única,
+          construída dia após dia.
+        </p>
+
+      </div>
+
+      <div class="mais-que-highlight">
+
+        <strong>
+          Um sentimento
+        </strong>
+
+        <p>
+          Porque algumas coisas não precisam de grandes
+          palavras para serem sentidas.
+        </p>
+
+      </div>
+
+      <div class="mais-que-highlight">
+
+        <strong>
+          Um jeito de cuidar
+        </strong>
+
+        <p>
+          Porque demonstrar carinho também pode fazer
+          parte dos pequenos momentos do dia.
+        </p>
+
+      </div>
+
+    </div>
+
+    <p class="mais-que-app-final">
+      Te Encontrei existe para lembrar que uma história de amor
+      também merece ser celebrada nos pequenos detalhes.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- =====================================================
+     PARTE 8 — MAIS DO QUE UM APLICATIVO — FIM
+===================================================== -->
+
+
+
+
+<!-- =====================================================
+     PARTE 9 — ENCERRAMENTO — INÍCIO
+     ===================================================== -->
+
+<section class="encerramento">
+  <div class="encerramento-content">
+
+    <span class="encerramento-brand">Te Encontrei</span>
+
+    <h2>
+      Uma história
+      <span>que merece ser vivida.</span>
+    </h2>
+
+    <p class="encerramento-subtitle">
+      Transforme pequenos momentos em lembranças
+      que fazem parte da história de vocês.
+    </p>
+
+    <div class="encerramento-icon">
+      <img
+        src="data:image/png;base64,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"
+        alt="Ícone Te Encontrei"
+      >
+    </div>
+
+    <p class="google-play">Disponível no Google Play</p>
+
+    <a href="https://te-encontrei-beta.web.app/" class="encerramento-button" target="_blank" rel="noopener">
+      Te Encontrei
+    </a>
+
+    <p class="encerramento-slogan">
+      Surpreenda a pessoa que você ama.<br>
+     <strong>Te Encontrei é +Q um buquê de flores todos os dias. <span class="heart-pulse">❤️</span></strong>
+    </p>
+
+  </div>
+</section>
+
+<!-- =====================================================
+     PARTE 9 — ENCERRAMENTO — FIM
+     ===================================================== -->
+
+
+<!-- =====================================================
+     PARTE 10 — BARRA DO RODAPÉ — INÍCIO 
+     ===================================================== -->
+
+<footer class="rodape-barra">
+  Espaço reservado para texto futuro 
+</footer>
+<!-- =====================================================
+     PARTE 10 — BARRA DO RODAPÉ — INÍCIO 
+     ===================================================== -->
+
+
 
 
 
 
 
 </body>
-
 </html>
