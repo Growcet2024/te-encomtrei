@@ -39,14 +39,39 @@
        PARTE 1 — HERO INÍCIO
     ===================================================== */
 
-    .hero {
+       .hero {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 60px 8%;
       overflow: hidden;
+
+      /* Permite que a imagem se prenda a este bloco */
+      position: relative;
     }
+
+    /* Imagem do lado direito: metade da largura e altura toda do bloco */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 50%;
+
+  /* Caminho da imagem (troque pelo nome do seu arquivo) */
+  background-image: url("images/hero.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;   /* preenche sem deformar */
+
+  /* Degradê: a lateral esquerda some aos poucos (35% = onde fica 100% visível) */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 105%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 105%);
+}
+/* Imagem do lado direito: metade da largura e altura toda do bloco */
+
 
     .hero-content {
       width: 100%;
@@ -113,35 +138,13 @@
     }
 
 
-
-    /* Tamanho do buquê (mantém a proporção da imagem) */
-    .visual-circle {
-      /* Tamanho do buquê (mantém a proporção da imagem) */
-      width: min(520px, 90vw);
-      aspect-ratio: 800 / 709;
-
-      /* Imagem do buquê, sem repetir e centralizada */
-      background-image: url("images/buque.png");
-      background-repeat: no-repeat;
-      background-position: center;
-      background-size: contain;
-
-      /* Transparência: 0.15 = 15% (teste entre 0.10 e 0.20) */
-      opacity: 0.15;
-
-      /* Não bloqueia cliques e fica atrás dos cards */
-      pointer-events: none;
-      position: relative;
-    }
-    /* Tamanho do buquê (mantém a proporção da imagem) */
-  
-
-
-
-    .visual-card {
+   .visual-card {
       position: absolute;
       width: 260px;
       padding: 28px;
+
+      padding: 28px;
+      height: 100px;   /* Altura igual para os dois cards (teste 50px a 65px) */
 
       background: rgba(255, 255, 255, 0.92);
       border: 1px solid rgba(217, 79, 116, 0.12);
@@ -151,11 +154,6 @@
 
       backdrop-filter: blur(10px);
     }
-
-
-
-
-
 
 
 /* Cor de "Juntos, todos os dias." */
@@ -169,7 +167,32 @@
 }
 
 
+/* Traço vertical do card de cima (azul/roxo) */
+.visual-card.top::before {
+  content: "";
+  position: absolute;
+  left: 12px;               /* Distância da lateral esquerda */
+  top: 50%;                 /* Centraliza na vertical */
+  transform: translateY(-50%);
+  width: 4px;               /* Espessura do traço */
+  height: 65%;              /* Altura em relação ao card */
+  border-radius: 999px;     /* Cantos arredondados */
+  background: #7533EF;
+}
 
+/* Traço vertical do card de baixo (rosa) */
+.visual-card.bottom::before {
+  content: "";
+  position: absolute;
+  left: 12px;               /* Distância da lateral esquerda */
+  top: 50%;                 /* Centraliza na vertical */
+  transform: translateY(-50%);
+  width: 4px;               /* Espessura do traço */
+  height: 65%;              /* Altura em relação ao card */
+  border-radius: 999px;     /* Cantos arredondados */
+  background: #d94f74;
+}
+/* Traço vertical do card de cima (azul/roxo) */
 
 
     /* PC */
@@ -189,10 +212,12 @@
       margin-bottom: 10px;
     }
 
+
+    /* Fonte frases  Escrita a cada dia/ Momentos que ficam */
     .visual-card strong {
       display: block;
       color: var(--secondary);
-      font-size: 1.35rem;
+      font-size: 1.1rem;
     }
 
 
@@ -203,6 +228,23 @@
       .hero {
         padding: 50px 24px;
       }
+
+
+      /* Imagem no celular: só na parte de baixo (atrás dos cards), largura toda */
+      .hero::before {
+        top: auto;        /* solta do topo */
+        bottom: 0;        /* cola embaixo */
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: 55%;    /* altura da imagem: metade do bloco (diminui para descer, aumenta para subir) */
+
+        /* Degradê vertical: o topo da imagem some aos poucos, encontrando o texto */
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 55%);
+        mask-image: linear-gradient(to bottom, transparent 0%, #000 55%);
+      }
+      /* Imagem no celular: só na parte de baixo (atrás dos cards), largura toda */
+
 
       .hero-content {
         grid-template-columns: 1fr;
@@ -235,7 +277,6 @@
       }
 
 
-
       /* Buquê no celular: solto atrás dos cards, centralizado, sem empurrar o layout */
       .visual-circle {
         position: absolute;
@@ -247,18 +288,18 @@
       /* Buquê no celular: solto atrás dos cards, centralizado, sem empurrar o layout */
 
 
-
-     /* Cards */
+      /* Cards */
     .visual-card.top {
-        right: 10;
-        top: 40px; /* Card direito subir */
+        right: -10px;  /* Mover Direita */
+        top: 60px; /* Card direito subir */
       }
 
       .visual-card.bottom {
-        left: 10;    /* Mover esqueda */
+        left: -10px;    /* Mover esqueda */
          bottom: 40px; /* Card esqueda desser */
       }
     }
+
 
     /* =====================================================
        HERO 1 FIM
@@ -514,21 +555,46 @@
       }
     }
 
-
     /* =====================================================
-       UM APLICATIVO FEITO PARA VOCÊ FIM
+       UM APLICATIVO FEITO PARA VOCÊ FIM 2
     ===================================================== */
+
 
 
 /* =====================================================
    PARTE 3 — SEMPRE PERTO INÍCIO
 ===================================================== */
-
 .sempre-perto {
   padding: 140px 8%;
   background: #ffffff;  /* 3 Cor do fundo bloco */
   overflow: hidden;
+
+  /* Permite que a imagem se prenda a este bloco */
+  position: relative;
 }
+
+
+/* Imagem do lado direito: metade da largura e altura toda do bloco */
+.sempre-perto::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 50%;
+
+  /* Caminho da imagem (troque pelo nome do seu arquivo) */
+  background-image: url("images/sempre-perto.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;   /* preenche sem deformar */
+
+  /* Degradê: a lateral esquerda some aos poucos (35% = onde fica 100% visível) */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 35%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 35%);
+}
+/* Imagem do lado direito: metade da largura e altura toda do bloco */
+
 
 .sempre-perto-content {
   width: 100%;
@@ -584,8 +650,6 @@
 }
 
 
-
-
 /* Mobile novo ajuste */
 @media (max-width: 850px) {
 
@@ -593,6 +657,25 @@
   .sempre-perto {
     padding: 80px 6%;
   }
+
+
+
+  /* Imagem no celular: só na parte de baixo (atrás dos pins), largura toda */
+  .sempre-perto::before {
+    top: auto;        /* solta do topo */
+    bottom: 0;        /* cola embaixo */
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 600px;    /* altura da imagem (aumenta para subir mais) */
+
+    /* Degradê vertical: o topo da imagem some aos poucos, encontrando o texto */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 35%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 35%);
+  }
+ /* Imagem no celular: só na parte de baixo (atrás dos pins), largura toda */
+
+
 
   /* uma coluna só: texto em cima, círculo embaixo */
   .sempre-perto-content {
@@ -629,24 +712,15 @@
 }
 
 
-
- /* Circulo */
+ /* Circulo (sem fundo, só guarda os pins) atual */
 .sempre-perto-circle {
   width: min(430px, 75vw);
   aspect-ratio: 1;
 
-  border-radius: 50%;
-
-  background:
-    radial-gradient(
-      circle at center,
-      #ffffff 0%,
-      #eef6fc 55%,
-      #dcecf9 100%   /* Cor Circulo */
-    );
-
   position: relative;
 }
+ /* Circulo (sem fundo, só guarda os pins) atual  */
+
 
 
 /* =====================================================
@@ -657,8 +731,15 @@
   height: 120px;
   max-width: 380px;
   margin: 0 auto 12px;
-  transform: translateY(150px) rotate(-15deg);  /* POSIÇÃO VERTICAL (translateY) + ROTAÇÃO (rotate) */
+
+   /* Mover Vertcal  */
+  transform: translateY(380px) rotate(-2deg);  /* POSIÇÃO VERTICAL (translateY) + ROTAÇÃO (rotate) */
+
+ /* Mover Orizontal  */
+    position: relative;
+  left: 100px;   /* POSIÇÃO HORIZONTAL: aumenta para ir à direita, negativo para a esquerda */
 }
+
 
 .pins-sempre-perto svg {
   width: 100%;
@@ -677,8 +758,12 @@
     width: min(430px, 90vw);
   }
 
+   /* Mover Vertcal  */
   .pins-sempre-perto {
-    transform: translateY(80px) rotate(-10deg);/* POSIÇÃO VERTICAL (translateY) + ROTAÇÃO (rotate) */
+    transform: translateY(280px) rotate(-1deg);/* POSIÇÃO VERTICAL (translateY) + ROTAÇÃO (rotate) */
+
+ /* Estabelizar Orizontal  */
+      left: 0;   /* zera o deslocamento horizontal no celular */
   }
 
 }
@@ -721,9 +806,8 @@
 }
 
 /* =====================================================
-   PINS VAI E VOLTA — FIM
+   PINS VAI E VOLTA — FIM 3
    ===================================================== */
-
 
 
 
@@ -887,15 +971,44 @@
 
 
 
+
+
+
+
 /* =====================================================
    PARTE 5 — O TEMPO TAMBÉM CONTA UMA HISTÓRIA — INÍCIO
 ===================================================== */
-
 .tempo-historia {
   padding: 140px 8%;
-  background: #fffffff;  /* 5 Cor do fundo bloco */
+  background: #ffffff;  /* 5 Cor do fundo bloco */
   overflow: hidden;
+
+  /* Permite que a imagem se prenda a este bloco */
+  position: relative;
 }
+
+/* Imagem do lado direito: metade da largura e altura toda do bloco */
+.tempo-historia::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 50%;
+
+  /* Caminho da imagem (troque pelo nome do seu arquivo) */
+  background-image: url("images/tempo.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;   /* preenche sem deformar */
+
+  /* Degradê: a lateral esquerda some aos poucos (35% = onde fica 100% visível) */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 35%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 35%);
+}
+/* Imagem do lado direito: metade da largura e altura toda do bloco */
+
+
 
 .tempo-historia-content {
   width: 100%;
@@ -941,7 +1054,6 @@
 }
 
 /* CONTADOR VISUAL */
-
 .tempo-historia-visual {
   min-height: 500px;
   position: relative;
@@ -950,22 +1062,19 @@
   justify-content: center;
 }
 
+
+/* Novo imagem de fundo */
 .tempo-circle {
   width: min(430px, 75vw);
   aspect-ratio: 1;
-  border-radius: 50%;
-  background:
-    radial-gradient(
-      circle at center,
-      #ffffff 0%,
-      #fff3f6 48%,
-      #f9dce5 100%
-    );
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
 }
+/* Novo imagem de fundo */
+
+
 
 .tempo-counter {
   width: 82%;
@@ -1012,14 +1121,18 @@
   font-size: .72rem;   /* Os nomes ano, mes, .. ... */
 }
 
+
+/* Ajuste do coração vermelho */
 .tempo-heart {
   position: absolute;
-  top: 35px;
+  top: 65px;
   right: 45px;
   color: var(--primary);
   font-size: 1.8rem;
   animation: tempoHeart 3s ease-in-out infinite;
 }
+/* Ajuste do coração vermelho */
+
 
 @keyframes tempoHeart {
   0%, 100% {
@@ -1037,10 +1150,27 @@
     padding: 100px 24px;
   }
 
+
+  /* Imagem no celular: só na parte de baixo (atrás do contador), largura toda */
+  .tempo-historia::before {
+    top: auto;        /* solta do topo */
+    bottom: 0;        /* cola embaixo */
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 50%;      /* altura da imagem (60% sobe mais, 40% desce) */
+
+    /* Degradê vertical: o topo da imagem some aos poucos, encontrando o texto */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 35%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 35%);
+  }
+
   .tempo-historia-content {
     grid-template-columns: 1fr;
     gap: 60px;
   }
+  /* Imagem no celular: só na parte de baixo (atrás do contador), largura toda */
+
 
   .tempo-historia-text {
     max-width: 600px;
@@ -1074,6 +1204,11 @@
 /* =====================================================
    PARTE 5 — O TEMPO TAMBÉM CONTA UMA HISTÓRIA — FIM
 ===================================================== */
+
+
+
+
+
 
 /* =====================================================
    PARTE 6 — PEQUENOS DETALHES QUE FAZEM DIFERENÇA — INÍCIO
@@ -1902,6 +2037,9 @@
   ===================================================== -->
 
 
+
+
+
 <!-- =====================================================
      3- SEMPRE PERTO — INÍCIO
      ===================================================== -->
@@ -1996,6 +2134,9 @@
 <!-- =====================================================
      3- SEMPRE PERTO — FIM
      ===================================================== -->
+
+
+
 
 
 <!-- =====================================================
@@ -2097,6 +2238,10 @@
      PARTE 4 — SEMPRE PERTO | CONTINUAÇÃO — FIM
 ===================================================== -->
 
+
+
+
+
 <!-- =====================================================
      PARTE 5 — O TEMPO TAMBÉM CONTA UMA HISTÓRIA — INÍCIO
 ===================================================== -->
@@ -2130,14 +2275,17 @@
 
         <div class="tempo-counter">
 
+
+          <h3>
+            Cada instante conta
+          </h3>
+
           <span class="tempo-counter-label">
             Juntos há
           </span>
 
-          <h3>
-            Cada instante conta.
-          </h3>
 
+        
           <div class="tempo-values">
 
             <div class="tempo-value">
@@ -2184,6 +2332,9 @@
 <!-- =====================================================
      PARTE 5 — O TEMPO TAMBÉM CONTA UMA HISTÓRIA — FIM
 ===================================================== -->
+
+
+
 
 
 <!-- =====================================================
