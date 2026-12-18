@@ -9,13 +9,29 @@
 
   <style>
 
+
+/* ===== DESATIVAR SELEÇÃO DE TEXTO ===== */
+body{
+  -webkit-user-select:none;
+  user-select:none;
+}
+  /* ===== DESATIVAR SELEÇÃO DE TEXTO ===== */
+
+/* ===== REMOVE O FLASH AZUL AO TOCAR EM BOTÕES, CARDS E LINKS ===== */
+*{
+  -webkit-tap-highlight-color:transparent;
+}
+/* ===== REMOVE O FLASH AZUL AO TOCAR EM BOTÕES, CARDS E LINKS ===== */
+
+
+
     /* =====================================================
        CONFIGURAÇÕES GERAIS
     ===================================================== */
 
     :root {
       --primary: #d94f74;     /* rosa */
-      --secondary: #7533EF;     /* azul - oficial*/
+      --secondary: #7533EF;     /* Roxo - oficial*/
       --text: #1f2937;     /* texto principa */
       --muted: #6b7280;     /* texto secundário */
       --background: #ffffff; /* 1 Cor do fundo bloco */
@@ -105,29 +121,30 @@
       margin-bottom: 36px;
     }
 
-/* BOTÃO HERO — TAMANHO FIXO INDEPENDENTE DO TEXTO */
-   .hero-button {
+
+
+/* BOTÃO HERO — PADRÃO GOOGLE PLAY */
+.hero-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 230px;  /* Largura fixa */
-  height: 48px;  /* Altura fixa */
+  width: 230px;
+  height: 48px;
   box-sizing: border-box;
-  border-radius: 999px;
-  background: var(--primary);
-  color: white;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #ff4f82;
+  border: 1px solid #ff4f82;
   text-decoration: none;
   font-weight: 600;
-
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: 0.3s;
 }
 
-    .hero-button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 30px rgba(217, 79, 116, 0.25);
-    }
+.hero-button:hover {
+  background-color: #fff0f5;
+  color: #ff4f82;
+}
+
 
     .hero-visual {
       position: relative;
@@ -135,25 +152,40 @@
       display: flex;
       align-items: center;
       justify-content: center;
+
+      /* Sombra que acompanha o formato dos balões (aumenta o 0.25 para escurecer) */
+      filter: drop-shadow(0 12px 22px rgba(31, 41, 55, 0.25));
     }
 
 
-   .visual-card {
-      position: absolute;
-      width: 260px;
-      padding: 28px;
+  /* Balão card inicio */
+ .visual-card {
+  position: absolute;
 
-      padding: 28px;
-      height: 100px;   /* Altura igual para os dois cards (teste 50px a 65px) */
+  width: 230px;                 /* largura do balão */
+  height: 110px;                /* altura total, incluindo a cauda */
+  padding: 22px 28px 47px;      /* o 47px de baixo reserva o espaço da cauda */
+  box-sizing: border-box;
 
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(217, 79, 116, 0.12);
-      border-radius: 24px;
+  /* Fundo */
+  background: rgba(255, 255, 255, .94);
 
-      box-shadow: 0 25px 70px rgba(31, 41, 55, 0.12);
+  /* Forma única: corpo + cauda */
+  border: none;
+  border-radius: 0;
 
-      backdrop-filter: blur(10px);
-    }
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 300' preserveAspectRatio='none'%3E%3Cpath d='M30 0 H670 Q700 0 700 30 V210 Q700 240 670 240 H530 L560 300 L470 240 H30 Q0 240 0 210 V30 Q0 0 30 0 Z' fill='white'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 300' preserveAspectRatio='none'%3E%3Cpath d='M30 0 H670 Q700 0 700 30 V210 Q700 240 670 240 H530 L560 300 L470 240 H30 Q0 240 0 210 V30 Q0 0 30 0 Z' fill='white'/%3E%3C/svg%3E");
+
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+
+  z-index: 1;
+}
+  /* Balão card fim */
 
 
 /* Cor de "Juntos, todos os dias." */
@@ -165,34 +197,6 @@
 .visual-card.bottom strong {
   color: #d94f74;   /* rosa */
 }
-
-
-/* Traço vertical do card de cima (azul/roxo) */
-.visual-card.top::before {
-  content: "";
-  position: absolute;
-  left: 12px;               /* Distância da lateral esquerda */
-  top: 50%;                 /* Centraliza na vertical */
-  transform: translateY(-50%);
-  width: 4px;               /* Espessura do traço */
-  height: 65%;              /* Altura em relação ao card */
-  border-radius: 999px;     /* Cantos arredondados */
-  background: #7533EF;
-}
-
-/* Traço vertical do card de baixo (rosa) */
-.visual-card.bottom::before {
-  content: "";
-  position: absolute;
-  left: 12px;               /* Distância da lateral esquerda */
-  top: 50%;                 /* Centraliza na vertical */
-  transform: translateY(-50%);
-  width: 4px;               /* Espessura do traço */
-  height: 65%;              /* Altura em relação ao card */
-  border-radius: 999px;     /* Cantos arredondados */
-  background: #d94f74;
-}
-/* Traço vertical do card de cima (azul/roxo) */
 
 
     /* PC */
@@ -237,7 +241,7 @@
         left: 0;
         right: 0;
         width: 100%;
-        height: 55%;    /* altura da imagem: metade do bloco (diminui para descer, aumenta para subir) */
+        height: 50%;    /* altura da imagem: metade do bloco (diminui para descer, aumenta para subir) */
 
         /* Degradê vertical: o topo da imagem some aos poucos, encontrando o texto */
         -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 55%);
@@ -291,7 +295,7 @@
       /* Cards */
     .visual-card.top {
         right: -10px;  /* Mover Direita */
-        top: 60px; /* Card direito subir */
+        top: 10px; /* Card direito subir */
       }
 
       .visual-card.bottom {
@@ -304,7 +308,6 @@
     /* =====================================================
        HERO 1 FIM
     ===================================================== */
-
 
 
 
@@ -322,6 +325,7 @@
       width: 100%;
       max-width: 1200px;
       margin: 0 auto;
+
 
       display: grid;
       grid-template-columns: 0.9fr 1.1fr;
@@ -510,15 +514,16 @@
       z-index: 3;
     }
 
+    /* Sua história- Menor valor = sobe - Maior valor = desce */
     .word-one {
-      top: 90px;
+      top: 50px;
       right: 0;
     }
 
+    /* Só de vocês- Maior valor = sobe - Menor valor = desce */
     .word-two {
-      bottom: 80px;
+      bottom: 20px;
       left: 0;
-
       color: var(--primary);
     }
 
@@ -539,7 +544,7 @@
       .about-app-text {
         max-width: 600px;
         margin: 0 auto;
-        text-align: center;
+        text-align: left;    /* alinha a esquerda */
       }
 
       .about-app-visual {
@@ -831,7 +836,7 @@
   max-width: 720px;
   margin: 0 auto 80px;
 
-  text-align: center;
+  text-align: center;  /* 1ª frase */
 }
 
 .sempre-perto-continuacao-intro p {
@@ -852,7 +857,7 @@
   max-width: 720px;
   margin: 0 auto 90px;
 
-  text-align: center;
+  text-align: center; /* 2º bloco */
 }
 
 .sempre-perto-care h3 {
@@ -954,6 +959,20 @@
     padding: 80px 24px 100px;
   }
 
+  /* Frases alinhada a esquerda */
+   .sempre-perto-continuacao-intro {
+    text-align: left;  /* 1ª frase mobil*/
+  }
+  .sempre-perto-care {
+    text-align: left;  /* 2º bloco mobil */
+  }
+
+  .sempre-perto-final {
+    text-align: center;  /* 3ª frase Sempre perto */
+  }
+  /* Frases alinhada a esquerda */
+
+
   .sempre-perto-question {
     padding: 45px 28px;
   }
@@ -964,14 +983,9 @@
 
 }
 
-
 /* =====================================================
    PARTE 4 — SEMPRE PERTO | CONTINUAÇÃO — FIM
 ===================================================== */
-
-
-
-
 
 
 
@@ -1075,7 +1089,7 @@
 /* Novo imagem de fundo */
 
 
-
+/* Conteiner Card */
 .tempo-counter {
   width: 82%;
   padding: 38px 30px;
@@ -1084,23 +1098,30 @@
   border-radius: 28px;
   box-shadow: 0 25px 60px rgba(31, 41, 55, .1);
   text-align: center;
-  backdrop-filter: blur(10px);
+
+ background: rgba(255, 255, 255, .5);   /* transparência: 1 = sólido, menor = mais transparente (teste .6 a .8) */
+
 }
 
-.tempo-counter-label {
-  display: block;
-  margin-bottom: 20px;
-  color: var(--muted);
-  font-size: .85rem;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
 
+ /* Cada instante conta. */
 .tempo-counter h3 {
   margin-bottom: 24px;
   color: var(--primary);
-  font-size: 1.0rem;  /* Cada instante conta. */
-  color: #3b82c4;
+  font-size: 1.2rem;  /* Cada instante conta. */
+  color: #7533EF;
+}
+
+ /* Juntos há */
+.tempo-counter-label {
+  display: block;
+  margin-bottom: 20px;
+  color: #d94f74;
+  font-size: 1.15rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+
+  font-weight: 700;   /* negrito (use 600 para um negrito mais leve) */
 }
 
 .tempo-values {
@@ -1109,6 +1130,7 @@
   gap: 10px;
 }
 
+/* Numeros data ... */
 .tempo-value strong {
   display: block;
   margin-bottom: 5px;
@@ -1116,16 +1138,19 @@
   font-size: 1.10rem;   /* Numeros data ... */
 }
 
+ /* Os nomes ano, mes, .. ... */
 .tempo-value span {
-  color: var(--muted);
-  font-size: .72rem;   /* Os nomes ano, mes, .. ... */
+  color: #666666;
+  font-size: .92rem;   /* Os nomes ano, mes, .. ... */
+
+   font-weight: 700;   /* negrito (use 600 para um negrito mais leve) */
 }
 
 
 /* Ajuste do coração vermelho */
 .tempo-heart {
   position: absolute;
-  top: 65px;
+  top: 70px; /* Subir/ descer  */
   right: 45px;
   color: var(--primary);
   font-size: 1.8rem;
@@ -1175,7 +1200,7 @@
   .tempo-historia-text {
     max-width: 600px;
     margin: 0 auto;
-    text-align: center;
+    text-align: left;
   }
 
   .tempo-historia-description {
@@ -1204,9 +1229,6 @@
 /* =====================================================
    PARTE 5 — O TEMPO TAMBÉM CONTA UMA HISTÓRIA — FIM
 ===================================================== */
-
-
-
 
 
 
@@ -1338,6 +1360,9 @@
    PARTE 6 — PEQUENOS DETALHES QUE FAZEM DIFERENÇA — FIM
 ===================================================== */
 
+
+
+
 /* =====================================================
    PARTE 7 — FEITO PARA ACOMPANHAR A VIDA REAL — INÍCIO
    ===================================================== */
@@ -1346,7 +1371,34 @@
   padding: 140px 8%;
   background: #ffffff;  /* 7 Cor do fundo bloco */
   overflow: hidden;
+
+  /* Permite que a imagem se prenda a este bloco */
+  position: relative;
 }
+
+
+/* Imagem do lado esquerdo: metade da largura e altura toda do bloco */
+.vida-real::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 50%;
+
+  /* Caminho da imagem (troque pelo nome do seu arquivo) */
+  background-image: url("images/vida-real.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;   /* preenche sem deformar */
+
+  /* Degradê: a lateral direita (do lado do texto) some aos poucos (35% = onde fica 100% visível) */
+  -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 105%);
+  mask-image: linear-gradient(to left, transparent 0%, #000 105%);
+}
+/* Imagem do lado esquerdo: metade da largura e altura toda do bloco */
+
+
 
 .vida-real-content {
   width: 100%;
@@ -1366,28 +1418,53 @@
   justify-content: center;
 }
 
+
+/* imagem a esquerda */
 .vida-real-circle {
   width: min(430px, 75vw);
   aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at center,
-    #ffffff 0%,
-    #eef6fc 50%,
-    #dcecf9 100%
-  );
   position: relative;
+
+  /* Sombra que acompanha o formato dos balões (aumenta o 0.25 para escurecer) */
+  filter: drop-shadow(0 12px 22px rgba(31, 41, 55, 0.25));
 }
+
+
+
+/* =====================================
+   CARDS - BALÃO DE CHAT COM SVG inicio
+===================================== */
 
 .vida-real-card {
   position: absolute;
-  width: 270px;
-  padding: 28px;
+
+  width: 300px;                 /* largura do balão (aumenta se as frases não couberem) */
+  padding: 28px 28px 56px;      /* o 56px de baixo reserva o espaço da cauda */
+  box-sizing: border-box;
+
+  /* Fundo */
   background: rgba(255, 255, 255, .94);
-  border-radius: 24px;
-  box-shadow: 0 25px 65px rgba(31, 41, 55, .1);
-  border: 1px solid rgba(59, 130, 196, .1);
+
+  /* Forma única: corpo + cauda */
+  border: none;
+  border-radius: 0;
+
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 300' preserveAspectRatio='none'%3E%3Cpath d='M30 0 H670 Q700 0 700 30 V210 Q700 240 670 240 H530 L560 300 L470 240 H30 Q0 240 0 210 V30 Q0 0 30 0 Z' fill='white'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 300' preserveAspectRatio='none'%3E%3Cpath d='M30 0 H670 Q700 0 700 30 V210 Q700 240 670 240 H530 L560 300 L470 240 H30 Q0 240 0 210 V30 Q0 0 30 0 Z' fill='white'/%3E%3C/svg%3E");
+
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+
+  z-index: 1;
 }
+
+/* =====================================
+   CARDS - BALÃO DE CHAT COM SVG fim
+===================================== */
+
 
 .vida-real-card.top {
   top: 70px;
@@ -1408,12 +1485,15 @@
   text-transform: uppercase;
 }
 
+/* Ajuste tamanho bolão*/
 .vida-real-card strong {
   display: block;
   color: var(--secondary);
-  font-size: 1.25rem;
+    font-size: 1.05rem;   /* tamanho das frases (teste 1rem, 0.95rem) */
   line-height: 1.4;
 }
+/* Ajuste tamanho bolão*/
+
 
 .vida-real-card.bottom strong {
   color: var(--primary);
@@ -1483,11 +1563,29 @@
   line-height: 1.6;
 }
 
+
+ /* MOBIL */
 @media (max-width: 850px) {
 
   .vida-real {
     padding: 100px 24px;
   }
+
+  /* Imagem no celular: só na parte de cima (atrás dos cards), largura toda */
+  .vida-real::before {
+    top: 0;           /* cola no topo */
+    bottom: auto;     /* solta de baixo */
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 50%;      /* altura da imagem (60% desce mais, 40% sobe) */
+
+    /* Degradê vertical: a base da imagem some aos poucos, encontrando o texto */
+    -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 35%);
+    mask-image: linear-gradient(to top, transparent 0%, #000 35%);
+  }
+ /* Imagem no celular: só na parte de cima (atrás dos cards), largura toda */
+
 
   .vida-real-content {
     grid-template-columns: 1fr;
@@ -1497,7 +1595,7 @@
   .vida-real-text {
     max-width: 600px;
     margin: 0 auto;
-    text-align: center;
+    text-align: left;
   }
 
   .vida-real-list {
@@ -1510,10 +1608,9 @@
 }
 
 
-
 /* PC */
 .vida-real-card.top {
-  top: 30px;   /* Direita subir */
+  top: 1px;   /* Direita subir */
   right: -80px;
 }
 
@@ -1521,6 +1618,7 @@
   bottom: 40px;     /* Esquero descer */
   left: -80px;
 }
+
 
 /* MOBILE */
 @media (max-width: 500px) {
@@ -1534,29 +1632,30 @@
     transform: translateY(-30px);   /* Subir/descer circulo */
   }
 
-  .vida-real-card {
+   .vida-real-card {
     width: 220px;
-    padding: 22px;
+    padding: 22px 22px 50px;   /* o 50px de baixo reserva o espaço da cauda */
   }
 
-  /* Mobile */
+  /* subir o balão + ou - */
+
   .vida-real-card.top {
-    top: -60px;  /* Cadr Direita subir */
-    right: -35px;
+    top: -120px;  /* Cadr Direita subir */
+    right: -20px;
   }
 
   .vida-real-card.bottom {
     bottom: -60px; /* Cadr Esquero descer */
-    left: -35px;
+    left: -20px;
   }
 
 }
 
-
-
 /* =====================================================
    PARTE 7 — FEITO PARA ACOMPANHAR A VIDA REAL — FIM
    ===================================================== */
+
+
 
 /* =====================================================
    PARTE 8 — MAIS DO QUE UM APLICATIVO — INÍCIO
@@ -1649,6 +1748,15 @@
     padding: 100px 24px;
   }
 
+/* Alinha a esquerda no mobil */
+.mais-que-app-content {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: left;
+}
+/* Alinha a esquerda no mobil */
+
   .mais-que-app-highlights {
     grid-template-columns: 1fr;
   }
@@ -1667,7 +1775,7 @@
 
 .encerramento {
   min-height: 80vh;
-  padding: 10px 8% 120px;
+  padding: 10px 8% 35px;
   background: linear-gradient(
     135deg,
     #fff5f7 0%,
@@ -1744,28 +1852,31 @@
 /* Botão final */
 
 /* BOTÃO ENCERRAMENTO — TAMANHO FIXO INDEPENDENTE DO TEXTO */
+
+
 .encerramento-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 230px;  /* Largura fixa */
-  height: 48px;  /* Altura fixa */
-  box-sizing: border-box;
-  margin-top: 22px;
-  border-radius: 999px;
-  background: var(--primary);
-  color: #fff;
+  gap: 8px;
+  padding: 14px 22px;
+  margin-top: 32px;
+  background-color: #ffffff;
+  color: #ff4f82;
+  border: 1px solid #ff4f82;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 400;
   text-decoration: none;
-  font-size: .95rem;
-  font-weight: 600;
-  box-shadow: 0 8px 22px rgba(217, 79, 116, .16);
-  transition: transform .25s ease, box-shadow .25s ease;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
 .encerramento-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(217, 79, 116, .24);
+  background-color: #fff0f5;
+  color: #ff4f82;
 }
+
 
 /* Slogan final */
 
@@ -1799,12 +1910,14 @@
   }
 }
 
-/* Responsividade */
 
+
+/* Responsividade Mobil */
 @media (max-width: 700px) {
+
   .encerramento {
     min-height: 75vh;
-    padding: 100px 24px;
+    padding: 100px 24px 20px;
   }
 
   .encerramento-video {
@@ -1816,14 +1929,14 @@
     border-radius: 15px;
   }
 
-     /* Centralizar botão Conheça o Te Encontei */
+     /* Centralizar botão Baixe no google Play */
   .encerramento-button {
-  margin-top: 20px;
-  width: 230px;
-  height: 48px;
-  padding: 0;
-  font-size: .9rem;
+  background-color: #ffffff; /* Fundo branco */
+  color: #ff4f82;            /* Texto rosa */
+  border: 1px solid #d94f74; /* Borda rosa */
+    margin-top: 16px;
 }
+
 
   .encerramento-slogan {
     margin-top: 32px;
@@ -1851,6 +1964,7 @@
 
 
 
+
 /* =====================================================
    PARTE 10 — Rodapé - inicio
    ===================================================== */
@@ -1873,6 +1987,15 @@
   box-sizing: border-box;
 
   margin-top: 0;
+}
+
+
+/* Política de Privacidade */
+.rodape-barra a {
+  display: inline-block;
+  margin-top: 10px;
+  color: #ffffff;
+  font-size: 12px;
 }
 /* =====================================================
    PARTE 10 — Rodapé - fim
@@ -1907,12 +2030,20 @@
           </h1>
 
           <p class="hero-subtitle">
-            Onde uma história de amor ganha um lugar só dela.
+            Onde sua história de amor ganha vida a cada instante.
           </p>
 
-          <a href="#sobre" class="hero-button">
-            Saiba mais
+        
+
+            <p class="hero-subtitle">
+           Nasceu de uma ideia simples, mas especial: criar um espaço para acompanhar e celebrar a história de vocês.
+          </p>
+
+
+            <a href="#sobre" class="hero-button">
+            Exclusivo para casais
           </a>
+
 
         </div>
 
@@ -1967,14 +2098,15 @@
         </h2>
 
         <p>
-          Te Encontrei nasceu de uma ideia simples, mas especial:
-          criar um espaço para guardar, acompanhar e celebrar
-          uma história que merece ser lembrada todos os dias.
+         Não é apenas sobre registrar uma data. É sobre lembrar quando tudo começou, quem faz parte dessa história, quanto tempo já passou e tudo aquilo que torna esse relacionamento único.
         </p>
 
         <p>
-          Mais do que registrar uma data, é transformar cada
-          momento da relação em parte de uma história que é só de vocês.
+         No Te Encontrei, cada detalhe pode ser personalizado para representar o casal.
+        </p>
+
+         <p>
+          Mais do que marcar o tempo, é celebrar tudo o que vocês vivem juntos.
         </p>
 
       </div>
@@ -1992,7 +2124,7 @@
           <div class="app-preview-body">
 
             <span class="app-label">
-              Nossa história
+              Seu tempo juntos
             </span>
 
             <h3>
@@ -2018,11 +2150,11 @@
 
 
         <div class="floating-word word-one">
-          Nossa história
+          Sua história
         </div>
 
         <div class="floating-word word-two">
-          Só nossa
+          Só de vocês
         </div>
 
       </div>
@@ -2038,10 +2170,8 @@
 
 
 
-
-
 <!-- =====================================================
-     3- SEMPRE PERTO — INÍCIO
+     3- SEMPRE PERTO — INÍCIO 1
      ===================================================== -->
 
 <section class="sempre-perto" id="sempre-perto">
@@ -2064,8 +2194,7 @@
       </p>
 
       <p class="sempre-perto-description">
-        Um espaço para transformar um instante qualquer em uma pequena
-        lembrança que pertence somente a vocês.
+       Um espaço para transformar um instante qualquer em uma lembrança especial que pertence somente a vocês.
       </p>
 
     </div>
@@ -2132,15 +2261,13 @@
 </section>
 
 <!-- =====================================================
-     3- SEMPRE PERTO — FIM
+     3- SEMPRE PERTO — FIM 1
      ===================================================== -->
 
 
 
-
-
 <!-- =====================================================
-     PARTE 4 — SEMPRE PERTO | CONTINUAÇÃO — INÍCIO
+     PARTE 4 — SEMPRE PERTO 2 | CONTINUAÇÃO — INÍCIO
 ===================================================== -->
 
 <section class="sempre-perto-continuacao">
@@ -2151,10 +2278,7 @@
     <div class="sempre-perto-continuacao-intro">
 
       <p>
-        Sempre Perto é uma aba do aplicativo, reservado ao bem-estar mútuo.
-        Um espaço criado para aquele pequeno gesto que diz muito,
-        mesmo sem precisar dizer quase nada.
-        Nasceu para levar cuidado e carinho ao dia a dia do casal.
+        Sempre Perto é uma aba do aplicativo, reservada ao bem-estar mútuo. Um espaço criado para aquele pequeno gesto que diz muito, mesmo sem precisar dizer quase nada. Foi pensado para levar cuidado e carinho ao dia a dia do casal.
       </p>
 
     </div>
@@ -2219,11 +2343,11 @@
       </h3>
 
       <p>
-        Meu jeito de dizer que estou com você.
+      Um jeito de estar presente na vida de quem você ama.
       </p>
 
       <p>
-        Mesmo quando estamos longe.
+        Mesmo quando está longe.
       </p>
 
     </div>
@@ -2235,10 +2359,8 @@
 
 
 <!-- =====================================================
-     PARTE 4 — SEMPRE PERTO | CONTINUAÇÃO — FIM
+     PARTE 4 — SEMPRE PERTO 2| CONTINUAÇÃO — FIM
 ===================================================== -->
-
-
 
 
 
@@ -2253,7 +2375,7 @@
     <div class="tempo-historia-text">
 
       <span class="tempo-historia-label">
-        Nossa história
+        Sua história
       </span>
 
       <h2>
@@ -2262,9 +2384,7 @@
       </h2>
 
       <p class="tempo-historia-description">
-        Olha tudo o que já vivemos juntos.
-        Cada dia, cada hora, cada minuto faz parte
-        de uma história que continua sendo escrita.
+        Veja tudo o que vocês já viveram juntos. Cada dia, cada hora e cada minuto fazem parte de uma história que continua sendo escrita.
       </p>
 
     </div>
@@ -2335,8 +2455,6 @@
 
 
 
-
-
 <!-- =====================================================
      PARTE 6 — PEQUENOS DETALHES QUE FAZEM DIFERENÇA — INÍCIO
 ===================================================== -->
@@ -2356,9 +2474,8 @@
         <span>que fazem diferença.</span>
       </h2>
 
-      <p>
-        Porque uma história de amor também é feita de pequenos gestos,
-        lembranças e momentos que merecem um lugar especial.
+       <p>
+        Uma história de amor também é feita de pequenos gestos, lembranças e momentos que merecem um lugar especial na vida de vocês.
       </p>
 
     </div>
@@ -2406,7 +2523,7 @@
         </div>
 
         <h3>
-          Uma história para guardar
+         Uma história para celebrar
         </h3>
 
         <p>
@@ -2425,6 +2542,8 @@
 <!-- =====================================================
      PARTE 6 — PEQUENOS DETALHES QUE FAZEM DIFERENÇA — FIM
 ===================================================== -->
+
+
 
 <!-- =====================================================
      PARTE 7 — FEITO PARA ACOMPANHAR A VIDA REAL — INÍCIO
@@ -2492,7 +2611,8 @@
           </div>
 
           <p>
-            Para celebrar os momentos que fazem parte da história de vocês.
+          
+          Para celebrar tudo aquilo que faz parte da história de vocês.
           </p>
 
         </div>
@@ -2533,6 +2653,9 @@
      PARTE 7 — FEITO PARA ACOMPANHAR A VIDA REAL — FIM
 ===================================================== -->
 
+
+
+
 <!-- =====================================================
      PARTE 8 — MAIS DO QUE UM APLICATIVO — INÍCIO
 ===================================================== -->
@@ -2550,11 +2673,11 @@
       <span>um aplicativo.</span>
     </h2>
 
-    <p class="mais-que-app-description">
-      É um espaço criado para valorizar aquilo que existe
-      entre duas pessoas e transformar pequenos momentos
-      em lembranças que fazem parte da história de vocês.
+
+  <p class="mais-que-app-description">
+     É um espaço criado para valorizar aquilo que existe entre duas pessoas e celebrar os momentos que fazem parte da história de vocês.
     </p>
+
 
     <div class="mais-que-app-highlights">
 
@@ -2600,9 +2723,9 @@
     </div>
 
     <p class="mais-que-app-final">
-      Te Encontrei existe para lembrar que uma história de amor
-      também merece ser celebrada nos pequenos detalhes.
+       Te Encontrei existe para lembrar que uma história de amor também merece ser valorizada em cada detalhe.
     </p>
+
 
   </div>
 
@@ -2648,24 +2771,42 @@
       </video>
     </div>
 
-    <a
-      href="https://te-encontrei-beta.web.app/"
-      class="encerramento-button"
-      target="_blank"
-      rel="noopener"
-    >
-      Conheça o Te Encontrei
-    </a>
-
 
 <p class="encerramento-slogan">
+  <span class="encerramento-frase">
+    Surpreenda a pessoa que você ama.
+  </span>
+  <br>
   <strong>
-    Te Encontrei é +Q um buquê 
+    Te Encontrei é +Q um buquê
     <br class="mobile-break">
     de flores todos os dias.
     <span class="heart-pulse">❤️</span>
   </strong>
 </p>
+
+
+<!-- Botão Disponível no Google Play -->
+<a
+  href="https://te-encontrei-beta.web.app/"
+  class="encerramento-button"
+  target="_blank"
+  rel="noopener"
+>
+  <span>
+
+<svg width="22" height="22" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path fill="#00D7FE" d="M48 25c-8 7-12 18-12 33v396c0 15 4 26 12 33l220-231z"/>
+  <path fill="#00F076" d="M48 25l278 231 73-73L82 19C70 12 57 15 48 25z"/>
+  <path fill="#FFCE00" d="M326 256L48 487c9 10 22 13 34 6l317-164z"/>
+  <path fill="#FF3A44" d="M399 183l-73 73 73 73 81-43c24-13 24-47 0-60z"/>
+</svg>
+
+  </span>
+  Baixar no Google Play
+</a>
+<!-- Fim do botão Disponível no Google Play -->
+
 
 
   </div>
@@ -2677,22 +2818,22 @@
 
 
 
-
-
-
-
-
-
-
-
-
 <!-- =====================================================
      PARTE 10 — BARRA DO RODAPÉ — INÍCIO 
      ===================================================== -->
 
+
 <footer class="rodape-barra">
-  Espaço reservado para texto futuro 
+  © 2027 Te Encontrei. Todos os direitos reservados
+
+  <br>
+
+  <a href="https://te-encontrei-464ae.web.app/">
+    Política de Privacidade
+  </a>
 </footer>
+
+
 <!-- =====================================================
      PARTE 10 — BARRA DO RODAPÉ — INÍCIO 
      ===================================================== -->
